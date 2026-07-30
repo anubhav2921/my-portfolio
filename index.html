@@ -5,25 +5,89 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Anubhav Agrawal - Computer Science Engineering Student, DSA Enthusiast, and Backend Developer. Building scalable applications and solving complex problems.">
-  <meta name="keywords" content="Anubhav Agrawal, Portfolio, Developer, CSE, Backend Developer, DSA, Software Engineer">
+    content="Anubhav Agrawal — CSE Student, Full Stack Developer & DSA Enthusiast. 500+ problems solved. Building production-ready apps with Java, Node.js & MongoDB. Seeking SDE internship opportunities.">
+  <meta name="keywords"
+    content="Anubhav Agrawal, Portfolio, Full Stack Developer, Backend Developer, Java Developer, DSA, Software Engineer, SDE Intern, Node.js, MongoDB, React">
   <meta name="author" content="Anubhav Agrawal">
-  <meta property="og:title" content="Anubhav Agrawal | Portfolio">
-  <meta property="og:description" content="Computer Science Engineering Student | DSA Enthusiast | Backend Developer">
+
+  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0a0a0f">
-  <title>Anubhav Agrawal | Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:title" content="Anubhav Agrawal — Full Stack Developer & DSA Enthusiast">
+  <meta property="og:description"
+    content="CSE Student | 500+ DSA Problems | Full Stack Developer | Seeking SDE Internships">
+  <meta property="og:image" content="assets/images/developer-illustration.png">
+  <meta property="og:url" content="https://anubhav2921.github.io/">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Anubhav Agrawal — Full Stack Developer & DSA Enthusiast">
+  <meta name="twitter:description"
+    content="CSE Student | 500+ DSA Problems | Full Stack Developer | Seeking SDE Internships">
+  <meta name="twitter:image" content="assets/images/developer-illustration.png">
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+  <meta name="theme-color" content="#0b1120">
+  <title>Anubhav Agrawal | Full Stack Developer & DSA Enthusiast</title>
+
+  <!-- Preconnect & Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Style Sheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Anubhav Agrawal",
+    "url": "https://anubhav2921.github.io/",
+    "image": "assets/images/developer-illustration.png",
+    "jobTitle": "Software Engineer",
+    "knowsAbout": ["Java", "Node.js", "React", "MongoDB", "Data Structures", "Algorithms", "Backend Development"],
+    "sameAs": [
+      "https://github.com/anubhav2921",
+      "https://linkedin.com/in/anubhav-agrawal",
+      "https://leetcode.com/anubhav2921"
+    ]
+  }
+  </script>
 </head>
 
 <body>
+  <!-- Skip to Content -->
+  <a href="#about" class="sr-only">Skip to main content</a>
 
-  <!-- Animated Background -->
+  <!-- Preloader Screen -->
+  <div id="preloader" role="status" aria-label="Loading portfolio">
+    <div class="preloader-content">
+      <div class="preloader-logo">Anubhav<span>.dev</span></div>
+      <div class="preloader-spinner"></div>
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Animated Background Orbs -->
   <div class="animated-bg">
-    <div class="bg-blob"></div>
-    <div class="bg-blob"></div>
-    <div class="bg-blob"></div>
+    <div class="bg-orb"></div>
+    <div class="bg-orb"></div>
+    <div class="bg-orb"></div>
   </div>
   <div class="grid-bg"></div>
 
@@ -33,684 +97,1303 @@
   <!-- Cursor Glow -->
   <div class="cursor-glow" id="cursorGlow"></div>
 
-  <!-- Skip to Content -->
-  <a href="#about" class="sr-only" id="skipToContent">Skip to main content</a>
+  <!-- ============ HEADER / NAVIGATION ============ -->
+  <header>
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+      <div class="container">
+        <a href="#hero" class="nav-logo">Anubhav<span>.dev</span></a>
 
-  <!-- Navigation -->
-  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-    <div class="container">
-      <a href="#hero" class="nav-logo">Anubhav<span>.dev</span></a>
-      <ul class="nav-links" id="navLinks" role="menubar">
-        <li role="none"><a href="#about" role="menuitem">About</a></li>
-        <li role="none"><a href="#skills" role="menuitem">Skills</a></li>
-        <li role="none"><a href="#projects" role="menuitem">Projects</a></li>
-        <li role="none"><a href="#journey" role="menuitem">Journey</a></li>
-        <li role="none"><a href="#achievements" role="menuitem">Achievements</a></li>
-        <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
-        <li role="none"><a href="#" class="nav-resume-btn" id="resumeBtn" role="menuitem"><i class="fas fa-download"
-              aria-hidden="true"></i> Resume</a></li>
-      </ul>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false"
-        aria-controls="navLinks">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-  <div class="nav-overlay" id="navOverlay"></div>
+        <div class="nav-links" id="navLinks" role="menubar">
+          <li role="none"><a href="#about" role="menuitem">About</a></li>
+          <li role="none"><a href="#skills" role="menuitem">Skills</a></li>
+          <li role="none"><a href="#projects" role="menuitem">Projects</a></li>
+          <li role="none"><a href="#coding-profiles" role="menuitem">Profiles</a></li>
+          <li role="none"><a href="#experience" role="menuitem">Experience</a></li>
+          <li role="none"><a href="#resume" role="menuitem">Resume</a></li>
+          <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+          <li role="none">
+            <!-- Theme Toggle Button -->
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme mode"
+              title="Toggle Light/Dark Theme">
+              <i class="fas fa-moon" aria-hidden="true"></i>
+            </button>
+          </li>
+          <li role="none"><a href="#" class="nav-resume-btn" id="resumeBtn" role="menuitem"><i class="fas fa-download"
+                aria-hidden="true"></i> Resume</a></li>
+        </div>
 
-  <!-- Hero Section -->
-  <section class="hero" id="hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="pulse"></span>
-          Available for Opportunities
-        </div>
-        <p class="hero-greeting">// Hello, World! I'm</p>
-        <h1 class="hero-name">
-          <span class="gradient-text">Anubhav</span><br>Agrawal
-        </h1>
-        <p class="hero-title">Computer Science Engineering Student</p>
-        <div class="hero-titles-animated">
-          <span class="typed-text" id="typedText"></span>
-        </div>
-        <p class="hero-description">
-          I love solving complex problems, building scalable applications, and continuously improving my technical
-          skills.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn-primary">
-            <i class="fas fa-rocket"></i> View Projects
-          </a>
-          <a href="#contact" class="btn-secondary">
-            <i class="fas fa-paper-plane"></i> Get in Touch
-          </a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <div class="stat-number" data-count="3">0</div>
-            <div class="stat-label">Projects</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number" data-count="500">0</div>
-            <div class="stat-label">DSA Problems</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number" data-count="8">0</div>
-            <div class="stat-label">Technologies</div>
-          </div>
-        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false"
+          aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
-      <div class="hero-visual">
-        <div class="hero-image-wrapper">
-          <img src="assets/developer-illustration.png" alt="Anubhav Agrawal - Developer Illustration" loading="eager">
-          <div class="hero-image-glow"></div>
-        </div>
-        <div class="floating-element">
-          <i class="fas fa-code"></i> &lt;Backend /&gt;
-        </div>
-        <div class="floating-element">
-          <i class="fas fa-database"></i> MongoDB
-        </div>
-        <div class="floating-element">
-          <i class="fas fa-brain"></i> DSA Expert
-        </div>
-      </div>
-    </div>
-  </section>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+  </header>
 
-  <!-- About Section -->
-  <section id="about">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-label">// About Me</span>
-        <h2 class="section-title">Who I Am</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="about-grid">
-        <div class="about-image-area reveal-left">
-          <div class="about-card-visual">
-            <div class="code-block">
-              <span class="code-line"><span class="code-keyword">const</span> <span class="code-variable">anubhav</span>
-                = <span class="code-bracket">{</span></span>
-              <span class="code-line">&nbsp;&nbsp;<span class="code-variable">name</span>: <span
-                  class="code-string">"Anubhav Agrawal"</span>,</span>
-              <span class="code-line">&nbsp;&nbsp;<span class="code-variable">role</span>: <span
-                  class="code-string">"CSE Student"</span>,</span>
-              <span class="code-line">&nbsp;&nbsp;<span class="code-variable">passion</span>: <span
-                  class="code-string">"Backend Dev"</span>,</span>
-              <span class="code-line">&nbsp;&nbsp;<span class="code-variable">love</span>: <span
-                  class="code-string">"Problem Solving"</span>,</span>
-              <span class="code-line">&nbsp;&nbsp;<span class="code-variable">goal</span>: <span
-                  class="code-string">"Software Engineer"</span>,</span>
-              <span class="code-line">&nbsp;&nbsp;<span class="code-variable">coffee</span>: <span
-                  class="code-keyword">true</span>,</span>
-              <span class="code-line"><span class="code-bracket">}</span>;</span>
-              <span class="code-line code-comment">// Always learning, always building.</span>
-            </div>
+  <main>
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge reveal">
+            <span class="pulse"></span>
+            Open to SDE Internships
           </div>
-        </div>
-        <div class="about-content reveal-right">
-          <h3>Passionate about Code & Problem Solving</h3>
-          <p>
-            I am a Computer Science Engineering student passionate about Data Structures & Algorithms, Backend
-            Development, and Software Engineering. I enjoy solving coding problems, learning new technologies, and
-            building projects that create real-world impact.
+          <p class="hero-greeting reveal">// Hello, World! I'm</p>
+          <h1 class="hero-name reveal">
+            <span class="gradient-text">Anubhav</span><br>Agrawal
+          </h1>
+          <p class="hero-title reveal">Software Engineer</p>
+          <div class="hero-titles-animated reveal">
+            <span class="typed-prefix">I am a </span><span class="typed-text" id="typedText"></span><span
+              class="typed-cursor">|</span>
+          </div>
+          <p class="hero-description reveal">
+            Building production-ready applications with <strong>Java, Node.js &amp; MongoDB</strong>.
+            500+ DSA problems solved across platforms. Passionate about scalable backend systems and clean code
+            architecture.
           </p>
-          <p>
-            My goal is to become a skilled software engineer with strong problem-solving and development skills. I
-            believe in continuous learning and pushing the boundaries of what I can build.
+          <div class="hero-tech-badges reveal">
+            <span class="tech-badge"><i class="fab fa-java" aria-hidden="true"></i> Java</span>
+            <span class="tech-badge"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js</span>
+            <span class="tech-badge"><i class="fab fa-react" aria-hidden="true"></i> React</span>
+            <span class="tech-badge"><i class="fas fa-database" aria-hidden="true"></i> MongoDB</span>
+            <span class="tech-badge"><i class="fab fa-js-square" aria-hidden="true"></i> JavaScript</span>
+            <span class="tech-badge"><i class="fab fa-git-alt" aria-hidden="true"></i> Git</span>
+          </div>
+          <div class="hero-actions reveal">
+            <a href="#projects" class="btn-primary" id="viewProjectsBtn">
+              <i class="fas fa-rocket" aria-hidden="true"></i> View Projects
+            </a>
+            <a href="#" class="btn-secondary" id="downloadResumeBtn">
+              <i class="fas fa-download" aria-hidden="true"></i> Download Resume
+            </a>
+          </div>
+          <div class="hero-social reveal">
+            <a href="https://github.com/anubhav2921" class="social-icon-btn" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub Profile" title="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://linkedin.com/in/anubhav-agrawal" class="social-icon-btn" target="_blank"
+              rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://leetcode.com/anubhav2921" class="social-icon-btn" target="_blank" rel="noopener noreferrer"
+              aria-label="LeetCode Profile" title="LeetCode">
+              <i class="fas fa-code"></i>
+            </a>
+            <a href="mailto:anubhav@email.com" class="social-icon-btn" aria-label="Send Email" title="Email">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+          <div class="hero-stats reveal">
+            <div class="stat-item">
+              <div class="stat-number" data-count="500" data-suffix="+">0</div>
+              <div class="stat-label">DSA Problems</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-count="5" data-suffix="+">0</div>
+              <div class="stat-label">Projects Built</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-count="8" data-suffix="+">0</div>
+              <div class="stat-label">Technologies</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-count="150" data-suffix="+">0</div>
+              <div class="stat-label">GitHub Commits</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual-container reveal">
+          <!-- Soft Radial Gradient Background -->
+          <div class="hero-glow-radial"></div>
+
+          <!-- Vertical Floating Wrapper -->
+          <div class="hero-float-wrapper">
+
+            <!-- 3D Rotation Card -->
+            <div class="hero-3d-card" id="hero3DCard">
+
+              <!-- Transparent PNG Illustration -->
+              <img src="assets/images/developer-illustration.png" alt="Anubhav Agrawal at Work"
+                class="hero-illustration-img" loading="eager">
+
+              <!-- Floating Z-elevated Glass Cards -->
+              <div class="floating-glass-card card-dsa" style="transform: translateZ(60px);" data-speed="0.8">
+                <span class="card-icon">🧠</span>
+                <div class="card-text">
+                  <span class="card-title">500+ DSA</span>
+                  <span class="card-sub">Solved Problems</span>
+                </div>
+              </div>
+              <div class="floating-glass-card card-role" style="transform: translateZ(40px);" data-speed="0.6">
+                <span class="card-icon">💻</span>
+                <div class="card-text">
+                  <span class="card-title">Backend Developer</span>
+                  <span class="card-sub">Java, Node & MongoDB</span>
+                </div>
+              </div>
+              <div class="floating-glass-card card-status" style="transform: translateZ(50px);" data-speed="0.7">
+                <span class="pulse"></span>
+                <span class="card-title">Open for Internship</span>
+              </div>
+
+              <!-- Floating Z-elevated Tech Icons -->
+              <div class="floating-tech-icon icon-git" style="transform: translateZ(90px);" data-speed="1.2"
+                title="Git"><i class="fab fa-git-alt" aria-hidden="true"></i></div>
+              <div class="floating-tech-icon icon-mongodb" style="transform: translateZ(70px);" data-speed="1.0"
+                title="MongoDB"><i class="fas fa-leaf" aria-hidden="true"></i></div>
+              <div class="floating-tech-icon icon-vscode" style="transform: translateZ(85px);" data-speed="1.1"
+                title="VS Code"><i class="fas fa-code" aria-hidden="true"></i></div>
+              <div class="floating-tech-icon icon-db" style="transform: translateZ(65px);" data-speed="0.9"
+                title="Database"><i class="fas fa-database" aria-hidden="true"></i></div>
+              <div class="floating-tech-icon icon-cloud" style="transform: translateZ(75px);" data-speed="1.0"
+                title="Cloud"><i class="fas fa-cloud" aria-hidden="true"></i></div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT SECTION ============ -->
+    <section id="about" aria-label="About Me">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">// About Me</span>
+          <h2 class="section-title">Who I Am</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="about-grid">
+          <div class="about-image-area reveal-left">
+            <div class="about-illustration-container">
+              <!-- Soft Radial Gradient Background Glow -->
+              <div class="about-glow-radial"></div>
+
+              <!-- Vertical Floating Wrapper -->
+              <div class="about-float-wrapper">
+
+                <!-- 3D Rotation Card -->
+                <div class="about-3d-card" id="about3DCard">
+
+                  <!-- Blurred radial light behind the image -->
+                  <div class="about-image-glow-behind"></div>
+
+                  <!-- Transparent PNG Illustration -->
+                  <img src="assets/images/developer-illustration.png" alt="Anubhav Agrawal at work"
+                    class="about-illustration-img" loading="lazy">
+
+                  <!-- Floating Tech Elements -->
+                  <div class="about-tag-wrapper tag-java" style="transform: translateZ(50px);" data-speed="0.7">
+                    <div class="about-tag-inner"><i class="fab fa-java" aria-hidden="true"></i> Java</div>
+                  </div>
+                  <div class="about-tag-wrapper tag-react" style="transform: translateZ(70px);" data-speed="0.9">
+                    <div class="about-tag-inner"><i class="fab fa-react" aria-hidden="true"></i> React</div>
+                  </div>
+                  <div class="about-tag-wrapper tag-node" style="transform: translateZ(60px);" data-speed="0.8">
+                    <div class="about-tag-inner"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js</div>
+                  </div>
+                  <div class="about-tag-wrapper tag-mongodb" style="transform: translateZ(55px);" data-speed="0.75">
+                    <div class="about-tag-inner"><i class="fas fa-leaf" aria-hidden="true"></i> MongoDB</div>
+                  </div>
+                  <div class="about-tag-wrapper tag-git" style="transform: translateZ(65px);" data-speed="0.85">
+                    <div class="about-tag-inner"><i class="fab fa-git-alt" aria-hidden="true"></i> Git</div>
+                  </div>
+                  <div class="about-tag-wrapper tag-github" style="transform: translateZ(85px);" data-speed="1.15">
+                    <div class="about-tag-inner"><i class="fab fa-github" aria-hidden="true"></i> GitHub</div>
+                  </div>
+                  <div class="about-tag-wrapper tag-docker" style="transform: translateZ(45px);" data-speed="0.6">
+                    <div class="about-tag-inner"><i class="fab fa-docker" aria-hidden="true"></i> Docker</div>
+                  </div>
+                  <div class="about-tag-wrapper tag-api" style="transform: translateZ(75px);" data-speed="1.0">
+                    <div class="about-tag-inner"><i class="fas fa-network-wired" aria-hidden="true"></i> API</div>
+                  </div>
+                  <div class="about-tag-wrapper tag-backend" style="transform: translateZ(80px);" data-speed="1.1">
+                    <div class="about-tag-inner"><i class="fas fa-server" aria-hidden="true"></i> Backend</div>
+                  </div>
+                  <div class="about-tag-wrapper tag-dsa" style="transform: translateZ(90px);" data-speed="1.2">
+                    <div class="about-tag-inner"><i class="fas fa-brain" aria-hidden="true"></i> DSA</div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="about-content reveal-right">
+            <h3>Passionate about Code &amp; Problem Solving</h3>
+            <p>
+              I am a Computer Science Engineering student with a deep passion for <strong>Data Structures &amp;
+                Algorithms</strong>,
+              <strong>Backend Development</strong>, and <strong>Software Engineering</strong>. I've solved over
+              <strong>500+ coding problems</strong> across platforms like LeetCode and GeeksforGeeks, building a
+              rock-solid foundation in algorithmic thinking.
+            </p>
+            <p>
+              My goal is to become a skilled Software Development Engineer at a leading tech company.
+              I believe in continuous learning, writing clean code, and building applications that create real-world
+              impact. Currently seeking <strong>SDE internship opportunities</strong> to apply my skills in a
+              professional environment.
+            </p>
+            <div class="about-highlights">
+              <div class="highlight-item">
+                <span class="highlight-icon">🧠</span>
+                <div>
+                  <span class="highlight-text">DSA Enthusiast</span>
+                  <span class="highlight-sub">500+ Problems Solved</span>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-icon">⚙️</span>
+                <div>
+                  <span class="highlight-text">Backend Developer</span>
+                  <span class="highlight-sub">Node.js, Express, APIs</span>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-icon">🚀</span>
+                <div>
+                  <span class="highlight-text">Project Builder</span>
+                  <span class="highlight-sub">5+ Real-World Projects</span>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-icon">📚</span>
+                <div>
+                  <span class="highlight-text">Lifelong Learner</span>
+                  <span class="highlight-sub">Always Exploring New Tech</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS SECTION ============ -->
+    <section id="skills" aria-label="Skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">// My Skills</span>
+          <h2 class="section-title">Technologies &amp; Tools</h2>
+          <p class="section-subtitle">Technologies I've been working with through projects, practice, and continuous
+            learning.</p>
+          <div class="section-line"></div>
+        </div>
+        <div class="skills-grid">
+
+          <!-- Programming Languages -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <div class="skill-category-icon languages"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+              <h3 class="skill-category-title">Programming</h3>
+            </div>
+            <div class="skill-progress-container">
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fab fa-java" aria-hidden="true"></i> Java</span>
+                  <span class="skill-progress-percentage">90%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="90%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fab fa-js" aria-hidden="true"></i> JavaScript</span>
+                  <span class="skill-progress-percentage">85%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="85%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-code" aria-hidden="true"></i> C</span>
+                  <span class="skill-progress-percentage">75%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="75%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fab fa-html5" aria-hidden="true"></i> HTML &amp; CSS</span>
+                  <span class="skill-progress-percentage">90%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="90%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frontend -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <div class="skill-category-icon frontend"><i class="fas fa-palette" aria-hidden="true"></i></div>
+              <h3 class="skill-category-title">Frontend</h3>
+            </div>
+            <div class="skill-progress-container">
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fab fa-react" aria-hidden="true"></i> React</span>
+                  <span class="skill-progress-percentage">80%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="80%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fab fa-css3-alt" aria-hidden="true"></i> CSS Grid &amp;
+                    Flexbox</span>
+                  <span class="skill-progress-percentage">90%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="90%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-mobile-alt" aria-hidden="true"></i> Responsive
+                    Layouts</span>
+                  <span class="skill-progress-percentage">92%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="92%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <div class="skill-category-icon backend"><i class="fas fa-server" aria-hidden="true"></i></div>
+              <h3 class="skill-category-title">Backend</h3>
+            </div>
+            <div class="skill-progress-container">
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js</span>
+                  <span class="skill-progress-percentage">82%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="82%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-exchange-alt" aria-hidden="true"></i> REST APIs</span>
+                  <span class="skill-progress-percentage">85%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="85%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-lock" aria-hidden="true"></i> Express.js &amp; JWT
+                    Auth</span>
+                  <span class="skill-progress-percentage">80%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="80%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Database -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <div class="skill-category-icon database"><i class="fas fa-database" aria-hidden="true"></i></div>
+              <h3 class="skill-category-title">Database</h3>
+            </div>
+            <div class="skill-progress-container">
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-leaf" aria-hidden="true"></i> MongoDB</span>
+                  <span class="skill-progress-percentage">80%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="80%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-table" aria-hidden="true"></i> MySQL</span>
+                  <span class="skill-progress-percentage">75%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="75%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-project-diagram" aria-hidden="true"></i> Mongoose
+                    Models</span>
+                  <span class="skill-progress-percentage">82%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="82%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core CS -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <div class="skill-category-icon core"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
+              <h3 class="skill-category-title">Core CS</h3>
+            </div>
+            <div class="skill-progress-container">
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-sitemap" aria-hidden="true"></i> Data Structures</span>
+                  <span class="skill-progress-percentage">90%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="90%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-cogs" aria-hidden="true"></i> Algorithms</span>
+                  <span class="skill-progress-percentage">85%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="85%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-network-wired" aria-hidden="true"></i> OS, DBMS &amp;
+                    Networks</span>
+                  <span class="skill-progress-percentage">80%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="80%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Version Control & Tools -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <div class="skill-category-icon tools"><i class="fas fa-tools" aria-hidden="true"></i></div>
+              <h3 class="skill-category-title">Tools &amp; Version Control</h3>
+            </div>
+            <div class="skill-progress-container">
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fab fa-git-alt" aria-hidden="true"></i> Git &amp;
+                    GitHub</span>
+                  <span class="skill-progress-percentage">88%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="88%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-paper-plane" aria-hidden="true"></i> Postman API
+                    Client</span>
+                  <span class="skill-progress-percentage">80%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="80%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fab fa-npm" aria-hidden="true"></i> Node Package Manager
+                    (npm)</span>
+                  <span class="skill-progress-percentage">85%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="85%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Soft Skills -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <div class="skill-category-icon soft"><i class="fas fa-users" aria-hidden="true"></i></div>
+              <h3 class="skill-category-title">Soft Skills</h3>
+            </div>
+            <div class="skill-progress-container">
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-brain" aria-hidden="true"></i> Problem Solving</span>
+                  <span class="skill-progress-percentage">95%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="95%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-comments" aria-hidden="true"></i> Communication</span>
+                  <span class="skill-progress-percentage">85%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="85%"></div>
+                </div>
+              </div>
+              <div class="skill-progress-item">
+                <div class="skill-progress-info">
+                  <span class="skill-name-wrap"><i class="fas fa-user-friends" aria-hidden="true"></i> Team
+                    Collaboration</span>
+                  <span class="skill-progress-percentage">88%</span>
+                </div>
+                <div class="skill-progress-bar-bg">
+                  <div class="skill-progress-bar-fill" data-width="88%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS SECTION ============ -->
+    <section id="projects" aria-label="Projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">// My Projects</span>
+          <h2 class="section-title">Featured Work</h2>
+          <p class="section-subtitle">Real-world projects built with modern technologies to solve meaningful problems.
           </p>
-          <div class="about-highlights">
-            <div class="highlight-item">
-              <span class="highlight-icon">🧠</span>
-              <span class="highlight-text">DSA Enthusiast</span>
+          <div class="section-line"></div>
+        </div>
+
+        <!-- Project Controls (Search & Filters) -->
+        <div class="projects-controls reveal">
+          <div class="search-wrapper">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input type="text" id="projectSearch" class="project-search-input"
+              placeholder="Search projects by name, description, or tech..." aria-label="Search projects">
+          </div>
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all" aria-label="Show all projects">All</button>
+            <button class="filter-btn" data-filter="java" aria-label="Filter by Java projects">Java</button>
+            <button class="filter-btn" data-filter="backend" aria-label="Filter by Backend projects">Backend</button>
+            <button class="filter-btn" data-filter="web" aria-label="Filter by Web Development projects">Web
+              Dev</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- Project 1: Jannetra -->
+          <div class="project-card reveal" data-categories="backend,web">
+            <div class="project-preview preview-1">
+              <div class="preview-mockup">
+                <div class="mockup-bar"></div>
+                <div class="mockup-content">
+                  <div class="mockup-line w-60"></div>
+                  <div class="mockup-line w-80"></div>
+                  <div class="mockup-line w-40"></div>
+                  <div class="mockup-grid-mini">
+                    <div class="mockup-card-mini"></div>
+                    <div class="mockup-card-mini"></div>
+                    <div class="mockup-card-mini"></div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="highlight-item">
-              <span class="highlight-icon">⚙️</span>
-              <span class="highlight-text">Backend Developer</span>
-            </div>
-            <div class="highlight-item">
-              <span class="highlight-icon">🚀</span>
-              <span class="highlight-text">Project Builder</span>
-            </div>
-            <div class="highlight-item">
-              <span class="highlight-icon">📚</span>
-              <span class="highlight-text">Lifelong Learner</span>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <h3 class="project-title">Jannetra</h3>
+                <span class="project-status"><span class="status-dot"></span> In Development</span>
+              </div>
+              <p class="project-description">
+                A civic engagement platform that empowers citizens to report local issues, track complaint status, and
+                highlight trending community problems for improved transparency.
+              </p>
+              <div class="project-features">
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> User authentication with
+                  JWT</span>
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> Issue reporting &amp;
+                  tracking</span>
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> REST API architecture</span>
+              </div>
+              <div class="project-tech">
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express.js</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">JWT</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/anubhav2921" class="project-btn project-btn-primary" target="_blank"
+                  rel="noopener noreferrer" aria-label="View Jannetra source code">
+                  <i class="fab fa-github" aria-hidden="true"></i> Source Code
+                </a>
+                <a href="#" class="project-btn project-btn-secondary" aria-label="View Jannetra live demo">
+                  <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
+                </a>
+              </div>
             </div>
           </div>
+
+          <!-- Project 2: Problem Reporting Platform -->
+          <div class="project-card reveal" data-categories="backend,web">
+            <div class="project-preview preview-2">
+              <div class="preview-mockup">
+                <div class="mockup-bar"></div>
+                <div class="mockup-content">
+                  <div class="mockup-line w-70"></div>
+                  <div class="mockup-line w-50"></div>
+                  <div class="mockup-cols">
+                    <div class="mockup-col"></div>
+                    <div class="mockup-col"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <h3 class="project-title">Problem Reporting Platform</h3>
+                <span class="project-status completed"><span class="status-dot"></span> Completed</span>
+              </div>
+              <p class="project-description">
+                A citizen engagement platform where users can report local issues, vote on problems, and help prioritize
+                community concerns for better governance.
+              </p>
+              <div class="project-features">
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> Community voting
+                  system</span>
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> Priority-based sorting</span>
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> Responsive dashboard</span>
+              </div>
+              <div class="project-tech">
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">MongoDB</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/anubhav2921" class="project-btn project-btn-primary" target="_blank"
+                  rel="noopener noreferrer" aria-label="View Problem Reporting Platform source code">
+                  <i class="fab fa-github" aria-hidden="true"></i> Source Code
+                </a>
+                <a href="#" class="project-btn project-btn-secondary"
+                  aria-label="View Problem Reporting Platform live demo">
+                  <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: DSA Learning Hub -->
+          <div class="project-card reveal" data-categories="java,web">
+            <div class="project-preview preview-3">
+              <div class="preview-mockup">
+                <div class="mockup-bar"></div>
+                <div class="mockup-content">
+                  <div class="mockup-line w-50"></div>
+                  <div class="mockup-line w-90"></div>
+                  <div class="mockup-chart">
+                    <div class="chart-bar h-60"></div>
+                    <div class="chart-bar h-80"></div>
+                    <div class="chart-bar h-40"></div>
+                    <div class="chart-bar h-90"></div>
+                    <div class="chart-bar h-55"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <h3 class="project-title">DSA Learning Hub</h3>
+                <span class="project-status completed"><span class="status-dot"></span> Completed</span>
+              </div>
+              <p class="project-description">
+                An interactive platform for visualizing and understanding popular Data Structures &amp; Algorithms with
+                step-by-step explanations and interactive examples.
+              </p>
+              <div class="project-features">
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> Algorithm
+                  visualizations</span>
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> Concept explanations</span>
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> Practice problems</span>
+              </div>
+              <div class="project-tech">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">HTML/CSS</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/anubhav2921" class="project-btn project-btn-primary" target="_blank"
+                  rel="noopener noreferrer" aria-label="View DSA Learning Hub source code">
+                  <i class="fab fa-github" aria-hidden="true"></i> Source Code
+                </a>
+                <a href="#" class="project-btn project-btn-secondary" aria-label="View DSA Learning Hub live demo">
+                  <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: Portfolio Website -->
+          <div class="project-card reveal" data-categories="web">
+            <div class="project-preview preview-4">
+              <div class="preview-mockup">
+                <div class="mockup-bar"></div>
+                <div class="mockup-content">
+                  <div class="mockup-hero-mini">
+                    <div class="mockup-line w-40"></div>
+                    <div class="mockup-line w-70"></div>
+                    <div class="mockup-btn-mini"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <h3 class="project-title">Developer Portfolio</h3>
+                <span class="project-status completed"><span class="status-dot"></span> Completed</span>
+              </div>
+              <p class="project-description">
+                A premium, recruiter-focused developer portfolio featuring glassmorphism design, smooth animations,
+                responsive layout, and modern UI/UX best practices.
+              </p>
+              <div class="project-features">
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> Glassmorphism &amp; dark
+                  theme</span>
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> Mobile-first
+                  responsive</span>
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> Animated interactions</span>
+              </div>
+              <div class="project-tech">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/anubhav2921" class="project-btn project-btn-primary" target="_blank"
+                  rel="noopener noreferrer" aria-label="View Portfolio source code">
+                  <i class="fab fa-github" aria-hidden="true"></i> Source Code
+                </a>
+                <a href="#hero" class="project-btn project-btn-secondary" aria-label="View Portfolio live">
+                  <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5: Student Management System -->
+          <div class="project-card reveal" data-categories="java">
+            <div class="project-preview preview-5">
+              <div class="preview-mockup">
+                <div class="mockup-bar"></div>
+                <div class="mockup-content">
+                  <div class="mockup-line w-60"></div>
+                  <div class="mockup-table-mini">
+                    <div class="table-row-mini"></div>
+                    <div class="table-row-mini"></div>
+                    <div class="table-row-mini"></div>
+                    <div class="table-row-mini"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <h3 class="project-title">Student Management System</h3>
+                <span class="project-status completed"><span class="status-dot"></span> Completed</span>
+              </div>
+              <p class="project-description">
+                A Java-based console application for managing student records with CRUD operations, file persistence,
+                search functionality, and grade calculation.
+              </p>
+              <div class="project-features">
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> CRUD operations</span>
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> OOP design patterns</span>
+                <span class="feature-item"><i class="fas fa-check" aria-hidden="true"></i> File-based storage</span>
+              </div>
+              <div class="project-tech">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">OOP</span>
+                <span class="tech-tag">File I/O</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/anubhav2921" class="project-btn project-btn-primary" target="_blank"
+                  rel="noopener noreferrer" aria-label="View Student Management System source code">
+                  <i class="fab fa-github" aria-hidden="true"></i> Source Code
+                </a>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Skills Section -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-label">// My Skills</span>
-        <h2 class="section-title">Technologies & Tools</h2>
-        <p class="section-subtitle">A curated set of skills I've been honing through projects, practice, and continuous
-          learning.</p>
-        <div class="section-line"></div>
+    <!-- ============ CODING PROFILES SECTION ============ -->
+    <section id="coding-profiles" aria-label="Coding Profiles">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">// Coding Profiles</span>
+          <h2 class="section-title">Where I Code</h2>
+          <p class="section-subtitle">My presence across competitive programming and open-source platforms.</p>
+          <div class="section-line"></div>
+        </div>
+        <div class="profiles-grid">
+
+          <!-- LeetCode -->
+          <div class="profile-card reveal" data-platform="leetcode">
+            <div class="profile-card-glow"></div>
+            <div class="profile-icon-wrap leetcode-bg">
+              <i class="fas fa-code" aria-hidden="true"></i>
+            </div>
+            <h3 class="profile-name">LeetCode</h3>
+            <div class="profile-stats">
+              <div class="profile-stat">
+                <span class="profile-stat-value" data-count="400" data-suffix="+">0</span>
+                <span class="profile-stat-label">Problems Solved</span>
+              </div>
+              <div class="profile-stat">
+                <span class="profile-stat-value" data-count="50" data-suffix="+">0</span>
+                <span class="profile-stat-label">Contest Questions</span>
+              </div>
+            </div>
+            <div class="profile-badges">
+              <span class="profile-badge easy">Easy ✓</span>
+              <span class="profile-badge medium">Medium ✓</span>
+              <span class="profile-badge hard">Hard ✓</span>
+            </div>
+            <a href="https://leetcode.com/anubhav2921" class="profile-link" target="_blank" rel="noopener noreferrer"
+              aria-label="View LeetCode profile">
+              <span>View Profile</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- GitHub -->
+          <div class="profile-card reveal" data-platform="github">
+            <div class="profile-card-glow"></div>
+            <div class="profile-icon-wrap github-bg">
+              <i class="fab fa-github" aria-hidden="true"></i>
+            </div>
+            <h3 class="profile-name">GitHub</h3>
+            <div class="profile-stats">
+              <div class="profile-stat">
+                <span class="profile-stat-value" data-count="10" data-suffix="+">0</span>
+                <span class="profile-stat-label">Repositories</span>
+              </div>
+              <div class="profile-stat">
+                <span class="profile-stat-value" data-count="150" data-suffix="+">0</span>
+                <span class="profile-stat-label">Contributions</span>
+              </div>
+            </div>
+            <div class="github-contribution-grid" id="contributionGrid"></div>
+            <a href="https://github.com/anubhav2921" class="profile-link" target="_blank" rel="noopener noreferrer"
+              aria-label="View GitHub profile">
+              <span>View Profile</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- GeeksforGeeks -->
+          <div class="profile-card reveal" data-platform="gfg">
+            <div class="profile-card-glow"></div>
+            <div class="profile-icon-wrap gfg-bg">
+              <span class="gfg-icon" aria-hidden="true">GfG</span>
+            </div>
+            <h3 class="profile-name">GeeksforGeeks</h3>
+            <div class="profile-stats">
+              <div class="profile-stat">
+                <span class="profile-stat-value" data-count="100" data-suffix="+">0</span>
+                <span class="profile-stat-label">Problems Solved</span>
+              </div>
+              <div class="profile-stat">
+                <span class="profile-stat-value" data-count="200" data-suffix="+">0</span>
+                <span class="profile-stat-label">Coding Score</span>
+              </div>
+            </div>
+            <div class="profile-badges">
+              <span class="profile-badge gfg-badge">Data Structures</span>
+              <span class="profile-badge gfg-badge">Algorithms</span>
+            </div>
+            <a href="https://geeksforgeeks.org/" class="profile-link" target="_blank" rel="noopener noreferrer"
+              aria-label="View GeeksforGeeks profile">
+              <span>View Profile</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- CodeChef -->
+          <div class="profile-card reveal" data-platform="codechef">
+            <div class="profile-card-glow"></div>
+            <div class="profile-icon-wrap codechef-bg">
+              <i class="fas fa-star" aria-hidden="true"></i>
+            </div>
+            <h3 class="profile-name">CodeChef</h3>
+            <div class="profile-stats">
+              <div class="profile-stat">
+                <span class="profile-stat-value" data-count="1600" data-suffix="">0</span>
+                <span class="profile-stat-label">Max Rating</span>
+              </div>
+              <div class="profile-stat">
+                <span class="profile-stat-value" data-count="3" data-suffix="★">0</span>
+                <span class="profile-stat-label">Stars</span>
+              </div>
+            </div>
+            <div class="profile-badges">
+              <span class="profile-badge cc-stars">3 Star Coder</span>
+              <span class="profile-badge easy">Active Contester</span>
+            </div>
+            <a href="https://codechef.com/" class="profile-link" target="_blank" rel="noopener noreferrer"
+              aria-label="View CodeChef profile">
+              <span>View Profile</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+        </div>
       </div>
-      <div class="skills-grid">
+    </section>
 
-        <!-- Programming Languages -->
-        <div class="skill-category reveal">
-          <div class="skill-category-header">
-            <div class="skill-category-icon lang">💻</div>
-            <h3 class="skill-category-title">Programming Languages</h3>
+    <!-- ============ EXPERIENCE / TIMELINE SECTION ============ -->
+    <section id="experience" aria-label="Experience and Journey">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">// My Experience</span>
+          <h2 class="section-title">Experience &amp; Timeline</h2>
+          <p class="section-subtitle">A timeline of my professional training, hackathons, and personal projects.</p>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-line"></div>
+
+          <!-- Entry 1: Seeking Internships -->
+          <div class="timeline-item reveal-left">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2026 — Present</div>
+            <div class="timeline-card">
+              <div class="timeline-card-icon">🎯</div>
+              <h4>Seeking SDE Internship</h4>
+              <p>Building production-ready full-stack applications. Actively applying to software engineering
+                internships
+                at top tech companies. Portfolio includes 5+ projects with real-world impact.</p>
+            </div>
           </div>
-          <div class="skill-list">
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Java</span><span class="skill-percent">90%</span></div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-1" data-width="90"></div>
-              </div>
+
+          <!-- Entry 2: Full-Stack Web Development Training -->
+          <div class="timeline-item reveal-right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2025</div>
+            <div class="timeline-card">
+              <div class="timeline-card-icon">⚙️</div>
+              <h4>Full-Stack Developer Training &amp; Coding Practice</h4>
+              <p>Acquired robust understanding of full stack developer ecosystems. Developed REST APIs and integrated
+                JWT token authentication. Built projects like Jannetra and Problem Reporting Platform using JavaScript,
+                Express, and MongoDB.</p>
             </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">JavaScript</span><span class="skill-percent">85%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-1" data-width="85"></div>
-              </div>
+          </div>
+
+          <!-- Entry 3: Hackathons and Competitive Programming -->
+          <div class="timeline-item reveal-left">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2024</div>
+            <div class="timeline-card">
+              <div class="timeline-card-icon">🏆</div>
+              <h4>Hackathons &amp; Algorithmic Milestones</h4>
+              <p>Participated in local hackathons and programming competitions. Solved first 200 problems on LeetCode.
+                Maintained continuous coding streaks to enforce strong problem solving discipline.</p>
             </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">SQL</span><span class="skill-percent">80%</span></div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-1" data-width="80"></div>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">C</span><span class="skill-percent">75%</span></div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-1" data-width="75"></div>
-              </div>
+          </div>
+
+          <!-- Entry 4: Volunteer Technical Debugger -->
+          <div class="timeline-item reveal-right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2023</div>
+            <div class="timeline-card">
+              <div class="timeline-card-icon">🤝</div>
+              <h4>Volunteer Technical Mentor &amp; Debugger</h4>
+              <p>Guided college peers on basic computer programming fundamentals. Solved compilation and logical syntax
+                errors in C/Java programs. Discovered passion for building scalable programs.</p>
             </div>
           </div>
         </div>
 
-        <!-- Core Subjects -->
-        <div class="skill-category reveal">
-          <div class="skill-category-header">
-            <div class="skill-category-icon core">📘</div>
-            <h3 class="skill-category-title">Core Subjects</h3>
-          </div>
-          <div class="skill-list">
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Data Structures & Algorithms</span><span
-                  class="skill-percent">92%</span></div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-2" data-width="92"></div>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Object-Oriented Programming</span><span
-                  class="skill-percent">88%</span></div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-2" data-width="88"></div>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Operating Systems</span><span
-                  class="skill-percent">78%</span></div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-2" data-width="78"></div>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">DBMS</span><span class="skill-percent">82%</span></div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-2" data-width="82"></div>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Computer Networks</span><span
-                  class="skill-percent">75%</span></div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-2" data-width="75"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Backend -->
-        <div class="skill-category reveal">
-          <div class="skill-category-header">
-            <div class="skill-category-icon backend">🔧</div>
-            <h3 class="skill-category-title">Backend Development</h3>
-          </div>
-          <div class="skill-list">
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Node.js</span><span class="skill-percent">85%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-3" data-width="85"></div>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Express.js</span><span class="skill-percent">82%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-3" data-width="82"></div>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">REST APIs</span><span class="skill-percent">88%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-3" data-width="88"></div>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">JWT Authentication</span><span
-                  class="skill-percent">80%</span></div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-3" data-width="80"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Database -->
-        <div class="skill-category reveal">
-          <div class="skill-category-header">
-            <div class="skill-category-icon database">🗄️</div>
-            <h3 class="skill-category-title">Database</h3>
-          </div>
-          <div class="skill-list">
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">MongoDB</span><span class="skill-percent">85%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-4" data-width="85"></div>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">MySQL</span><span class="skill-percent">80%</span></div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-4" data-width="80"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tools -->
-        <div class="skill-category reveal">
-          <div class="skill-category-header">
-            <div class="skill-category-icon tools">🛠️</div>
-            <h3 class="skill-category-title">Tools & Platforms</h3>
-          </div>
-          <div class="skill-list">
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Git</span><span class="skill-percent">88%</span></div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-5" data-width="88"></div>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">GitHub</span><span class="skill-percent">90%</span></div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-5" data-width="90"></div>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">VS Code</span><span class="skill-percent">92%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-5" data-width="92"></div>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-info"><span class="skill-name">Postman</span><span class="skill-percent">85%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-bar-fill gradient-5" data-width="85"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-label">// My Projects</span>
-        <h2 class="section-title">Featured Work</h2>
-        <p class="section-subtitle">Real-world projects built with modern technologies to solve meaningful problems.</p>
-        <div class="section-line"></div>
-      </div>
-      <div class="projects-grid">
-
-        <!-- Project 1 -->
-        <div class="project-card reveal">
-          <div class="project-card-header">
-            <div class="project-icon icon-1">📢</div>
-            <div class="project-links">
-              <a href="#" class="project-link" title="View Code" aria-label="View Jannetra source code">
-                <i class="fab fa-github"></i>
-              </a>
-              <a href="#" class="project-link" title="Live Demo" aria-label="View Jannetra live demo">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
-            </div>
-          </div>
-
-          <div class="project-card-body">
-            <h3 class="project-title">Jannetra</h3>
-
-            <p class="project-description">
-              A civic engagement platform that empowers citizens to report local issues, track complaint status, and
-              highlight trending community problems to improve transparency and public participation.
-            </p>
-
-            <div class="project-tech">
-              <span class="tech-tag">Node.js</span>
-              <span class="tech-tag">Express.js</span>
-              <span class="tech-tag">MongoDB</span>
-              <span class="tech-tag">JWT</span>
-            </div>
-          </div>
-
-          <div class="project-card-footer">
-            <span class="project-status">
-              <span class="dot"></span> In Development
-            </span>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="project-card reveal">
-          <div class="project-card-header">
-            <div class="project-icon icon-2">📢</div>
-            <div class="project-links">
-              <a href="#" class="project-link" title="View Code"
-                aria-label="View Problem Reporting Platform source code"><i class="fab fa-github"></i></a>
-              <a href="#" class="project-link" title="Live Demo"
-                aria-label="View Problem Reporting Platform live demo"><i class="fas fa-external-link-alt"></i></a>
-            </div>
-          </div>
-          <div class="project-card-body">
-            <h3 class="project-title">Problem Reporting Platform</h3>
-            <p class="project-description">
-              A citizen engagement platform where users can report local issues, vote on problems, and help prioritize
-              community concerns.
-            </p>
-            <div class="project-tech">
-              <span class="tech-tag">JavaScript</span>
-              <span class="tech-tag">Node.js</span>
-              <span class="tech-tag">MongoDB</span>
-            </div>
-          </div>
-          <div class="project-card-footer">
-            <span class="project-status"><span class="dot"></span> Completed</span>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="project-card reveal">
-          <div class="project-card-header">
-            <div class="project-icon icon-3">📊</div>
-            <div class="project-links">
-              <a href="#" class="project-link" title="View Code" aria-label="View DSA Learning Hub source code"><i
-                  class="fab fa-github"></i></a>
-              <a href="#" class="project-link" title="Live Demo" aria-label="View DSA Learning Hub live demo"><i
-                  class="fas fa-external-link-alt"></i></a>
-            </div>
-          </div>
-          <div class="project-card-body">
-            <h3 class="project-title">DSA Learning Hub</h3>
-            <p class="project-description">
-              A platform for visualizing and explaining popular Data Structures and Algorithms in an easy-to-understand
-              manner.
-            </p>
-            <div class="project-tech">
-              <span class="tech-tag">Java</span>
-              <span class="tech-tag">JavaScript</span>
-            </div>
-          </div>
-          <div class="project-card-footer">
-            <span class="project-status"><span class="dot"></span> Completed</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Coding Journey Section -->
-  <section id="journey">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-label">// Coding Journey</span>
-        <h2 class="section-title">My Learning Path</h2>
-        <p class="section-subtitle">A snapshot of my ongoing journey in mastering DSA and software development.</p>
-        <div class="section-line"></div>
-      </div>
-      <div class="journey-content">
-        <div class="journey-timeline reveal-left">
-          <div class="journey-item">
-            <h4>🔥 Consistent DSA Practice</h4>
-            <p>Solving Data Structures & Algorithms problems regularly to sharpen problem-solving abilities and logical
-              thinking.</p>
-          </div>
-          <div class="journey-item">
-            <h4>🎯 Advanced Techniques</h4>
-            <p>Practicing Two Pointers, Sliding Window, Stack, Queue, Binary Search, Greedy Algorithms, and Dynamic
-              Programming.</p>
-          </div>
-          <div class="journey-item">
-            <h4>💡 Skill Enhancement</h4>
-            <p>Improving problem-solving skills through coding challenges and competitive programming platforms.</p>
-          </div>
-        </div>
-        <div class="journey-topics reveal-right">
-          <h3>Topics I'm Mastering</h3>
+        <div class="journey-topics reveal">
+          <h3>Topics I've Mastered</h3>
           <div class="topic-tags">
-            <span class="topic-tag">Two Pointers</span>
-            <span class="topic-tag">Sliding Window</span>
-            <span class="topic-tag">Stack</span>
-            <span class="topic-tag">Queue</span>
-            <span class="topic-tag">Binary Search</span>
-            <span class="topic-tag">Greedy Algorithms</span>
-            <span class="topic-tag">Dynamic Programming</span>
             <span class="topic-tag">Arrays</span>
             <span class="topic-tag">Linked Lists</span>
             <span class="topic-tag">Trees</span>
             <span class="topic-tag">Graphs</span>
+            <span class="topic-tag">Two Pointers</span>
+            <span class="topic-tag">Sliding Window</span>
+            <span class="topic-tag">Binary Search</span>
+            <span class="topic-tag">Stack &amp; Queue</span>
+            <span class="topic-tag">Dynamic Programming</span>
+            <span class="topic-tag">Greedy Algorithms</span>
             <span class="topic-tag">Recursion</span>
             <span class="topic-tag">Hashing</span>
             <span class="topic-tag">Sorting</span>
+            <span class="topic-tag">Backtracking</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Achievements Section -->
-  <section id="achievements">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-label">// Achievements</span>
-        <h2 class="section-title">Milestones</h2>
-        <p class="section-subtitle">Key milestones and achievements in my coding journey.</p>
-        <div class="section-line"></div>
-      </div>
-      <div class="achievements-grid">
-        <div class="achievement-card reveal">
-          <span class="achievement-icon">🧠</span>
-          <h3 class="achievement-title">Active DSA Learner</h3>
-          <p class="achievement-desc">Consistently solving problems across multiple difficulty levels, building a strong
-            foundation in algorithmic thinking.</p>
+    <!-- ============ RESUME SECTION ============ -->
+    <section id="resume" aria-label="Resume">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">// Resume</span>
+          <h2 class="section-title">Professional Summary</h2>
+          <p class="section-subtitle">View and download my detailed professional credentials for recruitment
+            opportunities.</p>
+          <div class="section-line"></div>
         </div>
-        <div class="achievement-card reveal">
-          <span class="achievement-icon">🔥</span>
-          <h3 class="achievement-title">Consistent Coder</h3>
-          <p class="achievement-desc">Maintaining a daily coding practice routine, building discipline and deepening
-            expertise across various topics.</p>
-        </div>
-        <div class="achievement-card reveal">
-          <span class="achievement-icon">✍️</span>
-          <h3 class="achievement-title">Technical Content Creator</h3>
-          <p class="achievement-desc">Sharing coding concepts, interview problems, and technical insights to help fellow
-            developers grow.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Education Section -->
-  <section id="education">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-label">// Education</span>
-        <h2 class="section-title">Academic Background</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="education-card reveal">
-        <div class="education-icon">🎓</div>
-        <h3 class="education-degree">Bachelor of Technology (B.Tech)</h3>
-        <p class="education-field">Computer Science Engineering</p>
-        <p class="education-details">
-          Studying core CS fundamentals including Data Structures, Algorithms, Operating Systems, DBMS, and Computer
-          Networks. Focused on building strong programming and problem-solving skills alongside academic excellence.
-        </p>
-      </div>
-    </div>
-  </section>
+        <div class="resume-section-layout">
+          <!-- Visual CV / Resume Document mockup -->
+          <div class="resume-preview-container reveal-left">
+            <div class="resume-visual-paper">
+              <div class="resume-paper-header">
+                <h4>Anubhav Agrawal</h4>
+                <p>Computer Science Engineering Student (B.Tech Third Year)</p>
+                <div class="resume-paper-links">
+                  <span><i class="fas fa-envelope"></i> anubhav@email.com</span>
+                  <span><i class="fab fa-linkedin"></i> linkedin.com/in/anubhav-agrawal</span>
+                  <span><i class="fab fa-github"></i> github.com/anubhav2921</span>
+                </div>
+              </div>
 
-  <!-- GitHub Section -->
-  <section id="github" class="github-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-label">// Open Source</span>
-        <h2 class="section-title">GitHub Activity</h2>
-        <p class="section-subtitle">My contributions and activity on GitHub.</p>
-        <div class="section-line"></div>
-      </div>
-      <div class="github-card reveal">
-        <div class="github-stats">
-          <div class="github-stat">
-            <div class="github-stat-value" data-count="10">0</div>
-            <div class="github-stat-label">Repositories</div>
+              <div class="resume-paper-grid">
+                <div class="resume-paper-section">
+                  <h5 class="resume-paper-section-title">Education</h5>
+                  <div class="resume-paper-item">
+                    <div class="resume-paper-item-header">
+                      <span>B.Tech in Computer Science Engineering</span>
+                      <span>2023 — 2027</span>
+                    </div>
+                    <div class="resume-paper-item-sub">
+                      <span>University Engineering College</span>
+                      <span>CGPA: 9.2 (Current)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="resume-paper-section">
+                  <h5 class="resume-paper-section-title">Projects</h5>
+                  <div class="resume-paper-item">
+                    <div class="resume-paper-item-header">
+                      <span>Jannetra — Civic Platform</span>
+                      <span>Node, Express, MongoDB</span>
+                    </div>
+                    <ul class="resume-paper-bullets">
+                      <li>Designed secure authentication and route authorization using JWT tokens.</li>
+                      <li>Developed issue reporting REST API allowing citizens to track ticket lifecycles.</li>
+                    </ul>
+                  </div>
+                  <div class="resume-paper-item">
+                    <div class="resume-paper-item-header">
+                      <span>DSA Learning Hub</span>
+                      <span>Java, JavaScript, CSS</span>
+                    </div>
+                    <ul class="resume-paper-bullets">
+                      <li>Created modular step-by-step visualizers to animate popular algorithmic concepts.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="resume-paper-section">
+                  <h5 class="resume-paper-section-title">Core Skills</h5>
+                  <div class="resume-paper-skills-block">
+                    <div class="resume-paper-skills-row">
+                      <strong>Languages:</strong>
+                      <span>Java, JavaScript, C, SQL, HTML, CSS</span>
+                    </div>
+                    <div class="resume-paper-skills-row">
+                      <strong>Developer:</strong>
+                      <span>React, Node.js, Express.js, MongoDB, Mongoose, REST APIs, Git</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="github-stat">
-            <div class="github-stat-value" data-count="150">0</div>
-            <div class="github-stat-label">Contributions</div>
-          </div>
-          <div class="github-stat">
-            <div class="github-stat-value" data-count="500">0</div>
-            <div class="github-stat-label">DSA Solutions</div>
+
+          <!-- Download Card -->
+          <div class="resume-download-content reveal-right">
+            <h3>Download My Resume</h3>
+            <p>
+              Looking for a disciplined developer who loves writing clean code and solving tough algorithmic problems?
+              Get access to my comprehensive resume covering complete academic marks, detailed coursework, projects
+              features, and placement credentials.
+            </p>
+            <div class="resume-actions-group">
+              <a href="#" class="btn-primary" id="mainDownloadResumeBtn">
+                <i class="fas fa-download" aria-hidden="true"></i> Download PDF Resume
+              </a>
+              <a href="#" class="btn-secondary" id="viewResumeBtn">
+                <i class="fas fa-external-link-alt" aria-hidden="true"></i> Open in New Tab
+              </a>
+            </div>
           </div>
         </div>
-        <div class="github-contribution-grid" id="contributionGrid"></div>
-        <a href="https://github.com/" class="github-link" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-github"></i> View GitHub Profile
-        </a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-label">// Get In Touch</span>
-        <h2 class="section-title">Let's Connect</h2>
-        <p class="section-subtitle">Have a question or want to collaborate? Feel free to reach out!</p>
-        <div class="section-line"></div>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-info reveal-left">
-          <h3>Let's Build Something Amazing</h3>
-          <p>
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-            Whether it's a backend project, a coding challenge, or just a tech conversation — let's connect!
+    <!-- ============ EDUCATION SECTION ============ -->
+    <section id="academic-background" aria-label="Education Background">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">// Education</span>
+          <h2 class="section-title">Academic Background</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="education-card reveal">
+          <div class="education-icon">🎓</div>
+          <h3 class="education-degree">Bachelor of Technology (B.Tech)</h3>
+          <p class="education-field">Computer Science Engineering</p>
+          <p class="education-year">2023 — 2027 (Expected)</p>
+          <p class="education-details">
+            Studying core CS fundamentals including Data Structures, Algorithms, Operating Systems, DBMS, and Computer
+            Networks. Building strong programming and problem-solving skills alongside academic excellence.
           </p>
-          <div class="contact-links">
-            <a href="https://github.com/" class="contact-link-item" target="_blank" rel="noopener noreferrer"
-              id="contact-github">
-              <span class="contact-link-icon github"><i class="fab fa-github"></i></span>
-              <span class="contact-link-text">
-                <span class="contact-link-label">GitHub</span>
-                <span class="contact-link-value">github.com/anubhav</span>
-              </span>
-            </a>
-            <a href="https://linkedin.com/" class="contact-link-item" target="_blank" rel="noopener noreferrer"
-              id="contact-linkedin">
-              <span class="contact-link-icon linkedin"><i class="fab fa-linkedin-in"></i></span>
-              <span class="contact-link-text">
-                <span class="contact-link-label">LinkedIn</span>
-                <span class="contact-link-value">linkedin.com/in/anubhav</span>
-              </span>
-            </a>
-            <a href="mailto:anubhav@email.com" class="contact-link-item" id="contact-email">
-              <span class="contact-link-icon email"><i class="fas fa-envelope"></i></span>
-              <span class="contact-link-text">
-                <span class="contact-link-label">Email</span>
-                <span class="contact-link-value">anubhav@email.com</span>
-              </span>
-            </a>
-            <a href="https://instagram.com/" class="contact-link-item" target="_blank" rel="noopener noreferrer"
-              id="contact-instagram">
-              <span class="contact-link-icon instagram"><i class="fab fa-instagram"></i></span>
-              <span class="contact-link-text">
-                <span class="contact-link-label">Instagram</span>
-                <span class="contact-link-value">@anubhav_agrawal</span>
-              </span>
-            </a>
+          <div class="education-coursework">
+            <span class="coursework-tag">Data Structures</span>
+            <span class="coursework-tag">Algorithms</span>
+            <span class="coursework-tag">Operating Systems</span>
+            <span class="coursework-tag">DBMS</span>
+            <span class="coursework-tag">Computer Networks</span>
+            <span class="coursework-tag">OOP with Java</span>
           </div>
         </div>
-        <div class="contact-form-card reveal-right">
-          <form class="contact-form" id="contactForm">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" placeholder="Your Name" required>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT SECTION ============ -->
+    <section id="contact" aria-label="Contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">// Get In Touch</span>
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="section-subtitle">Looking for an SDE intern? I'd love to hear from you!</p>
+          <div class="section-line"></div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal-left">
+            <h3>Let's Build Something Amazing</h3>
+            <p>
+              I'm actively seeking SDE internship opportunities. Whether it's a backend project, a coding challenge,
+              or just a tech conversation — let's connect! I'm always open to discussing new projects and creative
+              ideas.
+            </p>
+            <div class="contact-availability">
+              <span class="pulse"></span>
+              <span>Available for internships &amp; collaborations</span>
+            </div>
+            <div class="contact-links">
+              <a href="https://github.com/anubhav2921" class="contact-link-item" target="_blank"
+                rel="noopener noreferrer" id="contact-github">
+                <div class="contact-link-main">
+                  <span class="contact-link-icon github"><i class="fab fa-github" aria-hidden="true"></i></span>
+                  <span class="contact-link-text">
+                    <span class="contact-link-label">GitHub</span>
+                    <span class="contact-link-value">github.com/anubhav2921</span>
+                  </span>
+                </div>
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+              </a>
+              <a href="https://linkedin.com/in/anubhav-agrawal" class="contact-link-item" target="_blank"
+                rel="noopener noreferrer" id="contact-linkedin">
+                <div class="contact-link-main">
+                  <span class="contact-link-icon linkedin"><i class="fab fa-linkedin-in" aria-hidden="true"></i></span>
+                  <span class="contact-link-text">
+                    <span class="contact-link-label">LinkedIn</span>
+                    <span class="contact-link-value">linkedin.com/in/anubhav-agrawal</span>
+                  </span>
+                </div>
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+              </a>
+              <div class="contact-link-item" id="contact-email">
+                <div class="contact-link-main">
+                  <span class="contact-link-icon email"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                  <span class="contact-link-text">
+                    <span class="contact-link-label">Email</span>
+                    <span class="contact-link-value">anubhav@email.com</span>
+                  </span>
+                </div>
+                <button class="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address"
+                  title="Copy email address">
+                  <i class="far fa-copy" aria-hidden="true"></i>
+                </button>
+              </div>
+              <a href="https://leetcode.com/anubhav2921" class="contact-link-item" target="_blank"
+                rel="noopener noreferrer" id="contact-leetcode">
+                <div class="contact-link-main">
+                  <span class="contact-link-icon leetcode"><i class="fas fa-code" aria-hidden="true"></i></span>
+                  <span class="contact-link-text">
+                    <span class="contact-link-label">LeetCode</span>
+                    <span class="contact-link-value">leetcode.com/anubhav2921</span>
+                  </span>
+                </div>
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+              </a>
+            </div>
+            <a href="#" class="btn-primary contact-resume-btn" id="contactResumeBtn">
+              <i class="fas fa-download" aria-hidden="true"></i> Download Resume
+            </a>
+          </div>
+          <div class="contact-form-card reveal-right">
+            <form class="contact-form" id="contactForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Name *</label>
+                  <input type="text" id="name" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email *</label>
+                  <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
               </div>
               <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="Internship Opportunity / Collaboration">
               </div>
-            </div>
-            <div class="form-group">
-              <label for="subject">Subject</label>
-              <input type="text" id="subject" name="subject" placeholder="What's this about?">
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
-            </div>
-            <button type="submit" class="submit-btn" id="submitBtn">
-              <i class="fas fa-paper-plane"></i> Send Message
-            </button>
-          </form>
+              <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+              </div>
+              <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message
+              </button>
+            </form>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Footer -->
+  <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container">
       <div class="footer-content">
+        <a href="#hero" class="footer-logo">Anubhav<span>.dev</span></a>
         <p class="footer-tagline">"Built with passion, consistency, and curiosity."</p>
         <div class="footer-social">
-          <a href="https://github.com/" class="footer-social-link" target="_blank" rel="noopener noreferrer"
+          <a href="https://github.com/anubhav2921" class="footer-social-link" target="_blank" rel="noopener noreferrer"
             aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
-          <a href="https://linkedin.com/" class="footer-social-link" target="_blank" rel="noopener noreferrer"
-            aria-label="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://linkedin.com/in/anubhav-agrawal" class="footer-social-link" target="_blank"
+            rel="noopener noreferrer" aria-label="LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://leetcode.com/anubhav2921" class="footer-social-link" target="_blank"
+            rel="noopener noreferrer" aria-label="LeetCode Profile"><i class="fas fa-code"></i></a>
           <a href="mailto:anubhav@email.com" class="footer-social-link" aria-label="Email"><i
               class="fas fa-envelope"></i></a>
-          <a href="https://instagram.com/" class="footer-social-link" target="_blank" rel="noopener noreferrer"
-            aria-label="Instagram Profile"><i class="fab fa-instagram"></i></a>
         </div>
         <p class="footer-copyright">
           &copy; 2026 <a href="#hero">Anubhav Agrawal</a>. All rights reserved.
@@ -719,15 +1402,19 @@
     </div>
   </footer>
 
-  <!-- Back to Top -->
+  <!-- Back to Top Button -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-arrow-up"></i>
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
   </button>
 
-  <!-- Toast -->
-  <div class="toast" id="toast">✅ Message sent successfully!</div>
+  <!-- Toast Notification element -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive" aria-atomic="true">✅ Action completed successfully!
+  </div>
 
-  <script src="script.js"></script>
+  <!-- Application Logic -->
+  <script src="js/app.js"></script>
+  <script src="js/hero-animation.js"></script>
+  <script src="js/about-illustration.js"></script>
 </body>
 
 </html>
