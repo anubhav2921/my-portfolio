@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const heroSection = document.getElementById('hero');
   const hero3DCard = document.getElementById('hero3DCard');
-  const glowRadial = document.querySelector('.hero-glow-radial');
   const glassCards = document.querySelectorAll('.floating-glass-card');
   const techIcons = document.querySelectorAll('.floating-tech-icon');
 
@@ -17,11 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let targetRotateY = 0;
   let currentRotateX = 0;
   let currentRotateY = 0;
-
-  let targetGlowX = 0;
-  let targetGlowY = 0;
-  let currentGlowX = 0;
-  let currentGlowY = 0;
 
   // Track normalized mouse coordinates [-1, 1]
   let normX = 0;
@@ -69,10 +63,6 @@ document.addEventListener('DOMContentLoaded', () => {
       targetRotateY = normX * 10;
       targetRotateX = -normY * 10;
 
-      // Glow position shift
-      targetGlowX = normX * 40;
-      targetGlowY = normY * 40;
-
       // Update target offsets for parallax layers
       layers.forEach(layer => {
         // Elevated layers shift in opposite direction to create layered depth
@@ -86,8 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
       isMouseOver = false;
       targetRotateX = 0;
       targetRotateY = 0;
-      targetGlowX = 0;
-      targetGlowY = 0;
 
       layers.forEach(layer => {
         layer.targetTX = 0;
@@ -112,13 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Apply 3D Rotation on the centerpiece card
       hero3DCard.style.transform = `rotateX(${currentRotateX}deg) rotateY(${currentRotateY}deg)`;
-
-      // 3. Interpolate Glow Reaction
-      currentGlowX += (targetGlowX - currentGlowX) * 0.08;
-      currentGlowY += (targetGlowY - currentGlowY) * 0.08;
-      if (glowRadial) {
-        glowRadial.style.transform = `translate3d(calc(-50% + ${currentGlowX}px), calc(-50% + ${currentGlowY}px), 0px)`;
-      }
     }
 
     // 4. Update Layer translations (Cursor parallax + Float offsets)

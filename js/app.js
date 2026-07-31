@@ -508,7 +508,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      const email = 'anubhav@email.com'; // Change to user email if customized
+      const email = 'anubhavag128@gmail.com'; // Change to user email if customized
       
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email)
