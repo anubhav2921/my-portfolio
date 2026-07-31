@@ -1270,6 +1270,7 @@ body.light-theme .floating-glass-card {
   display: block;
   z-index: 2;
   pointer-events: none;
+  border-radius: 16px;
   filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 25px rgba(59, 130, 246, 0.12));
   transition: filter 0.5s ease;
 }
