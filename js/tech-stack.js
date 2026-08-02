@@ -281,38 +281,50 @@
   }
 
   // 7. Custom Physics Engine (XY plane 2D Collisions & Gravity)
-  const gravity = 15.0;
+  const gravity = 22.0; // Stronger gravity for crisp falling
   const dt = 1 / 60; // Timestep
-  const restitution = 0.65; // Bounce
-  const friction = 0.98;
+  const ballFriction = 0.95; // Air resistance damping to prevent perpetual sliding
+  const floorFriction = 0.82; // Friction against boundaries
+  const centerPullForce = 1.6; // Gentle funnel pull towards center (X=0) to form a neat pile
 
   function updatePhysics() {
-    // A. Apply Gravity and position updates
+    // A. Apply Gravity, Center Pull, and position updates
     balls.forEach(ball => {
+      // 1. Gravity downwards
       ball.vy -= gravity * dt;
-      ball.vx *= 0.99;
-      ball.vy *= 0.99;
+      
+      // 2. Gentle funnel pull towards center X to gather them in a pile
+      ball.vx -= ball.x * centerPullForce * dt;
 
+      // 3. Air resistance drag
+      ball.vx *= ballFriction;
+      ball.vy *= ballFriction;
+
+      // 4. Update coordinates
       ball.x += ball.vx * dt;
       ball.y += ball.vy * dt;
       ball.angle += ball.vAngle * dt;
-      ball.vAngle *= 0.95; // Rotational friction
+      ball.vAngle *= 0.92; // Rotational damping
     });
 
-    // B. Mouse Cursor Force Field Repulsion
+    // B. Mouse Cursor Force Field Repulsion (Invisible hand force field)
     if (mouse.active) {
       balls.forEach(ball => {
         const dx = ball.x - mouse.x;
         const dy = ball.y - mouse.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        const repulsionRadius = 2.8;
+        const repulsionRadius = 3.6; // Large interaction area
 
         if (dist < repulsionRadius && dist > 0.05) {
           const forcePct = 1 - dist / repulsionRadius;
-          const impulseScalar = forcePct * forcePct * 15.0; // Quadratic dropoff
+          // Strong exponential force in all directions (X, Y, diagonal)
+          const forceStrength = forcePct * forcePct * 260.0;
 
-          ball.vx += (dx / dist) * impulseScalar * dt;
-          ball.vy += (dy / dist) * impulseScalar * dt;
+          ball.vx += (dx / dist) * forceStrength * dt;
+          ball.vy += (dy / dist) * forceStrength * dt;
+          
+          // Add random rotational impulse on mouse swipe
+          ball.vAngle += (Math.random() - 0.5) * 5.0 * forcePct;
         }
       });
     }
@@ -333,62 +345,66 @@
           const nx = dx / dist;
           const ny = dy / dist;
 
-          // Resolve overlap penetration (push apart)
-          b1.x -= nx * overlap * 0.5;
-          b1.y -= ny * overlap * 0.5;
-          b2.x += nx * overlap * 0.5;
-          b2.y += ny * overlap * 0.5;
+          // Separation using penetration percentage to avoid jittering
+          const percent = 0.85;
+          const slop = 0.01;
+          const correction = (Math.max(overlap - slop, 0) / 2) * percent;
+          b1.x -= nx * correction;
+          b1.y -= ny * correction;
+          b2.x += nx * correction;
+          b2.y += ny * correction;
 
           // Relative velocity
           const rvx = b2.vx - b1.vx;
           const rvy = b2.vy - b1.vy;
 
-          // Normal relative velocity
+          // Velocity along normal
           const normalVel = rvx * nx + rvy * ny;
 
           // Resolve bounce only if spheres are approaching
           if (normalVel < 0) {
-            const impulseScalar = -(1 + restitution) * normalVel / 2;
+            const ballRestitution = 0.28; // Soft bounce for stable stacking
+            const impulseScalar = -(1 + ballRestitution) * normalVel / 2;
             b1.vx -= nx * impulseScalar;
             b1.vy -= ny * impulseScalar;
             b2.vx += nx * impulseScalar;
             b2.vy += ny * impulseScalar;
 
-            // Apply spin friction on collision
+            // Apply spin friction
             const tx = -ny;
             const ty = nx;
             const tangVel = rvx * tx + rvy * ty;
-            b1.vAngle -= tangVel * 0.25;
-            b2.vAngle += tangVel * 0.25;
+            b1.vAngle -= tangVel * 0.15;
+            b2.vAngle += tangVel * 0.15;
           }
         }
       }
     }
 
-    // D. Resolve Boundary collisions
+    // D. Resolve Boundary collisions (with penetration correction and soft bounce)
     balls.forEach(ball => {
       // Floor
       if (ball.y - ball.radius < bottom_boundary) {
         ball.y = bottom_boundary + ball.radius;
-        ball.vy = -ball.vy * restitution;
-        ball.vx *= friction;
+        ball.vy = -ball.vy * 0.25; // Soft bounce against floor
+        ball.vx *= floorFriction;  // Apply friction
       }
       // Ceiling
       if (ball.y + ball.radius > top_boundary + 3) {
         ball.y = top_boundary + 3 - ball.radius;
-        ball.vy = -ball.vy * restitution;
+        ball.vy = -ball.vy * 0.25;
       }
       // Left Wall
       if (ball.x - ball.radius < left_boundary) {
         ball.x = left_boundary + ball.radius;
-        ball.vx = -ball.vx * restitution;
-        ball.vy *= friction;
+        ball.vx = -ball.vx * 0.35; // Bounce off wall
+        ball.vy *= floorFriction;
       }
       // Right Wall
       if (ball.x + ball.radius > right_boundary) {
         ball.x = right_boundary - ball.radius;
-        ball.vx = -ball.vx * restitution;
-        ball.vy *= friction;
+        ball.vx = -ball.vx * 0.35;
+        ball.vy *= floorFriction;
       }
     });
 

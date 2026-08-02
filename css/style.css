@@ -3388,20 +3388,20 @@ body.light-theme .cursor-glow {
   width: 100%;
   max-width: 1000px;
   height: 550px;
-  background: var(--bg-glass);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-glass);
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 24px;
-  box-shadow: var(--shadow-md), 0 0 35px rgba(59, 130, 246, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
   overflow: hidden;
   position: relative;
   transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .tech-stack-glass-container:hover {
-  border-color: var(--border-glass-hover);
-  box-shadow: var(--shadow-lg), 0 0 45px rgba(6, 182, 212, 0.08);
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(59, 130, 246, 0.1);
 }
 
 #tech-stack-root {
