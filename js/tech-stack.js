@@ -323,7 +323,7 @@
         const dx = ball.x - mouse.x;
         const dy = ball.y - mouse.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        const repulsionRadius = 3.6; // Large interaction area
+        const repulsionRadius = 4.8; // Expanded interaction area
 
         if (dist < repulsionRadius && dist > 0.05) {
           const forcePct = 1 - dist / repulsionRadius;
