@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, Suspense } from 'react';
+import React, { useState, useEffect, useRef, Suspense, useCallback } from 'react';
 import { Canvas, useThree, useFrame } from '@react-three/fiber';
 import { Physics, RigidBody } from '@react-three/rapier';
 import { Decal, useTexture, Environment } from '@react-three/drei';
@@ -91,17 +91,43 @@ function InteractionPlane({ pointerRef }) {
 }
 
 // Individual interactive physics ball
-function TechBall({ tech, index, onHover, onUnhover, onClick, pointerRef }) {
+function TechBall({ tech, index, onHover, onUnhover, onClick, pointerRef, onTextureLoad }) {
   const rigidBodyRef = useRef();
   const [hovered, setHovered] = useState(false);
-  
-  // Load texture with fallback handling
-  let texture;
-  try {
-    texture = useTexture(`assets/logos/${tech.logo}`);
-  } catch (e) {
-    console.error(`Failed to load texture for ${tech.name}`, e);
-  }
+  const [texture, setTexture] = useState(null);
+
+  // Load texture asynchronously with fallback handling to prevent R3F crashes on missing assets or CORS blocks (e.g. file:// URLs)
+  useEffect(() => {
+    let active = true;
+    const loader = new THREE.TextureLoader();
+    
+    loader.load(
+      `assets/logos/${tech.logo}`,
+      (tex) => {
+        if (active) {
+          setTexture(tex);
+          onTextureLoad();
+        } else {
+          tex.dispose();
+        }
+      },
+      undefined,
+      (err) => {
+        if (active) {
+          console.warn(`Failed to load texture for ${tech.name}. Using fallback colored sphere.`, err);
+          onTextureLoad(); // Continue counting so the loading spinner can finish
+        }
+      }
+    );
+
+    return () => {
+      active = false;
+      setTexture((prev) => {
+        if (prev) prev.dispose();
+        return null;
+      });
+    };
+  }, [tech.logo, tech.name, onTextureLoad]);
 
   // Handle scaling when hovered
   const currentScale = hovered ? 1.2 : 1.0;
@@ -197,7 +223,7 @@ function TechBall({ tech, index, onHover, onUnhover, onClick, pointerRef }) {
 }
 
 // Sub-component wrapper for canvas elements (to access useThree context)
-function CanvasScene({ items, onHover, onUnhover, onClick, pointerRef }) {
+function CanvasScene({ items, onHover, onUnhover, onClick, pointerRef, onTextureLoad }) {
   const { width, height } = useThree((state) => state.viewport);
 
   return (
@@ -227,6 +253,7 @@ function CanvasScene({ items, onHover, onUnhover, onClick, pointerRef }) {
             onUnhover={onUnhover}
             onClick={onClick}
             pointerRef={pointerRef}
+            onTextureLoad={onTextureLoad}
           />
         ))}
       </Physics>
@@ -247,6 +274,7 @@ export default function App() {
   const [activeBall, setActiveBall] = useState(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const pointerRef = useRef({ x: 0, y: 0, active: false });
+  const [loadedTexturesCount, setLoadedTexturesCount] = useState(0);
 
   // Generate randomized drop coordinates on mount
   const generateInitialPositions = () => {
@@ -269,6 +297,16 @@ export default function App() {
     setItems(generateInitialPositions());
   }, []);
 
+  const handleTextureLoad = useCallback(() => {
+    setLoadedTexturesCount((prev) => prev + 1);
+  }, []);
+
+  useEffect(() => {
+    if (items.length > 0 && loadedTexturesCount >= items.length) {
+      setLoading(false);
+    }
+  }, [loadedTexturesCount, items.length]);
+
   const handleHover = (tech, clientX, clientY) => {
     setHoveredBall(tech);
     setTooltipPos({ x: clientX, y: clientY });
@@ -284,6 +322,7 @@ export default function App() {
 
   const handleReset = () => {
     setLoading(true);
+    setLoadedTexturesCount(0);
     setItems([]);
     setTimeout(() => {
       setItems(generateInitialPositions());
@@ -329,8 +368,8 @@ export default function App() {
               onUnhover={handleUnhover}
               onClick={handleClick}
               pointerRef={pointerRef}
+              onTextureLoad={handleTextureLoad}
             />
-            <LoaderTrigger onLoadComplete={() => setLoading(false)} />
           </Suspense>
         </Canvas>
       )}

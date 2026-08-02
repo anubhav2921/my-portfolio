@@ -1,3 +1,9 @@
+html, body, #tech-stack-root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
 /* Canvas Container styling */
 .tech-stack-canvas-wrapper {
   width: 100%;
