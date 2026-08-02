@@ -125,6 +125,7 @@
 
   const balls = [];
   const ballRadius = 0.52;
+  const physicsRadius = 0.64; // Collision radius to enforce visual gaps between spheres
 
   // Initialize Physics Balls
   technologies.forEach((tech, idx) => {
@@ -140,7 +141,7 @@
       y: initialY,
       vx: (Math.random() - 0.5) * 0.5,
       vy: -1.0 - Math.random() * 2.0,
-      radius: ballRadius,
+      radius: physicsRadius, // Use physicsRadius to enforce small visual gaps
       angle: 0,
       vAngle: 0,
       group: new THREE.Group()
@@ -281,22 +282,31 @@
   }
 
   // 7. Custom Physics Engine (XY plane 2D Collisions & Gravity)
-  const gravity = 22.0; // Stronger gravity for crisp falling
   const dt = 1 / 60; // Timestep
-  const ballFriction = 0.95; // Air resistance damping to prevent perpetual sliding
-  const floorFriction = 0.82; // Friction against boundaries
-  const centerPullForce = 1.6; // Gentle funnel pull towards center (X=0) to form a neat pile
+  const ballFriction = 0.94; // Higher air damping/viscosity to help rest stability
+  const floorFriction = 0.85; // Boundary friction
+  const springStrength = 13.0; // Spring force coefficient pulling balls home
+  const targetX = 0;
+  const targetY = -0.4; // Center-bottom offset home target
 
   function updatePhysics() {
-    // A. Apply Gravity, Center Pull, and position updates
-    balls.forEach(ball => {
-      // 1. Gravity downwards
-      ball.vy -= gravity * dt;
-      
-      // 2. Gentle funnel pull towards center X to gather them in a pile
-      ball.vx -= ball.x * centerPullForce * dt;
+    const time = performance.now() * 0.001;
 
-      // 3. Air resistance drag
+    // A. Apply Centripetal Gravity, Damping, Idle Wiggle, and position updates
+    balls.forEach((ball, idx) => {
+      // 1. Spring pull towards center (X=0, Y=-0.4) to gather them as a compact group
+      const dx = targetX - ball.x;
+      const dy = targetY - ball.y;
+      
+      ball.vx += dx * springStrength * dt;
+      ball.vy += dy * springStrength * dt;
+
+      // 2. Continuous subtle idle movement (wiggling) to make them feel alive
+      const wiggleStrength = 0.38;
+      ball.vx += Math.sin(time * 2.2 + idx) * wiggleStrength * dt;
+      ball.vy += Math.cos(time * 1.8 + idx) * wiggleStrength * dt;
+
+      // 3. Apply air resistance/damping
       ball.vx *= ballFriction;
       ball.vy *= ballFriction;
 
@@ -318,13 +328,13 @@
         if (dist < repulsionRadius && dist > 0.05) {
           const forcePct = 1 - dist / repulsionRadius;
           // Strong exponential force in all directions (X, Y, diagonal)
-          const forceStrength = forcePct * forcePct * 260.0;
+          const forceStrength = forcePct * forcePct * 280.0;
 
           ball.vx += (dx / dist) * forceStrength * dt;
           ball.vy += (dy / dist) * forceStrength * dt;
           
           // Add random rotational impulse on mouse swipe
-          ball.vAngle += (Math.random() - 0.5) * 5.0 * forcePct;
+          ball.vAngle += (Math.random() - 0.5) * 6.0 * forcePct;
         }
       });
     }
