@@ -163,32 +163,107 @@
     ball.group.add(sphereMesh);
     scene.add(ball.group);
 
-    // Load texture
-    textureLoader.load(
-      `assets/logos/${tech.logo}`,
-      (texture) => {
-        // Successful texture load - Create front flat logo plane
-        const planeGeom = new THREE.PlaneGeometry(ballRadius * 1.25, ballRadius * 1.25);
-        const planeMat = new THREE.MeshBasicMaterial({
-          map: texture,
-          transparent: true,
-          depthWrite: false, // Prevents Z-sorting clip artifacts
-          polygonOffset: true,
-          polygonOffsetFactor: -4
-        });
-        const planeMesh = new THREE.Mesh(planeGeom, planeMat);
-        planeMesh.position.set(0, 0, ballRadius + 0.005);
-        ball.group.add(planeMesh);
-
-        onAssetLoaded();
-      },
-      undefined,
-      (error) => {
-        // Failure load - Gracefully falls back to colored sphere
-        console.warn(`Failed to load texture for ${tech.name}. Falling back to color sphere.`, error);
-        onAssetLoaded();
+    // Helper to draw text fallback directly onto an offscreen canvas
+    function drawTextFallback(name, color, callback) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+      
+      // Clear canvas to transparent
+      ctx.clearRect(0, 0, 256, 256);
+      
+      // Configure text style
+      ctx.fillStyle = '#ffffff';
+      let fontSize = 34;
+      if (name.length > 10) {
+        fontSize = 22;
+      } else if (name.length > 7) {
+        fontSize = 26;
       }
-    );
+      ctx.font = `bold ${fontSize}px Outfit, Inter, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      
+      // Draw text
+      ctx.fillText(name, 128, 128);
+      
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.magFilter = THREE.LinearFilter;
+      texture.needsUpdate = true;
+      
+      callback(texture);
+    }
+
+    // Helper to load logo image and render to a canvas texture to avoid SVG black box bugs in Three.js
+    function loadLogoTexture(tech, callback) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 256;
+          canvas.height = 256;
+          const ctx = canvas.getContext('2d');
+          
+          ctx.clearRect(0, 0, 256, 256);
+          
+          const naturalWidth = img.width || 256;
+          const naturalHeight = img.height || 256;
+          const aspect = naturalWidth / naturalHeight;
+          
+          let w = 210; // Keep a small margin
+          let h = 210;
+          if (aspect > 1) {
+            h = 210 / aspect;
+          } else {
+            w = 210 * aspect;
+          }
+          
+          const x = (256 - w) / 2;
+          const y = (256 - h) / 2;
+          
+          ctx.drawImage(img, x, y, w, h);
+          
+          const texture = new THREE.CanvasTexture(canvas);
+          texture.minFilter = THREE.LinearMipmapLinearFilter;
+          texture.magFilter = THREE.LinearFilter;
+          texture.needsUpdate = true;
+          
+          callback(texture);
+        } catch (err) {
+          console.warn(`Error drawing image for ${tech.name}. Using text fallback.`, err);
+          drawTextFallback(tech.name, tech.logoColor, callback);
+        }
+      };
+      
+      img.onerror = (err) => {
+        console.warn(`Failed to load logo for ${tech.name}. Using text fallback.`, err);
+        drawTextFallback(tech.name, tech.logoColor, callback);
+      };
+      
+      img.src = `assets/logos/${tech.logo}`;
+    }
+
+    // Load texture using canvas texture generator to bypass SVG rendering issues
+    loadLogoTexture(tech, (texture) => {
+      // Create front flat logo plane
+      const planeGeom = new THREE.PlaneGeometry(ballRadius * 1.25, ballRadius * 1.25);
+      const planeMat = new THREE.MeshBasicMaterial({
+        map: texture,
+        transparent: true,
+        depthWrite: false, // Prevents Z-sorting clip artifacts
+        polygonOffset: true,
+        polygonOffsetFactor: -4
+      });
+      const planeMesh = new THREE.Mesh(planeGeom, planeMat);
+      planeMesh.position.set(0, 0, ballRadius + 0.005);
+      ball.group.add(planeMesh);
+
+      onAssetLoaded();
+    });
 
     balls.push(ball);
   });
