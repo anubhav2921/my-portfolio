@@ -48,11 +48,7 @@
   `;
   container.appendChild(preloader);
 
-  // Append Reset Button
-  const resetBtn = document.createElement('button');
-  resetBtn.className = 'tech-stack-reset-btn';
-  resetBtn.innerHTML = `<i class="fas fa-redo-alt"></i> Reset Physics`;
-  container.appendChild(resetBtn);
+
 
   // Append Tooltip
   const tooltip = document.createElement('div');
@@ -323,7 +319,7 @@
         const dx = ball.x - mouse.x;
         const dy = ball.y - mouse.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        const repulsionRadius = 4.8; // Expanded interaction area
+        const repulsionRadius = 10.0; // Expanded interaction area
 
         if (dist < repulsionRadius && dist > 0.05) {
           const forcePct = 1 - dist / repulsionRadius;
@@ -391,32 +387,7 @@
       }
     }
 
-    // D. Resolve Boundary collisions (with penetration correction and soft bounce)
-    balls.forEach(ball => {
-      // Floor
-      if (ball.y - ball.radius < bottom_boundary) {
-        ball.y = bottom_boundary + ball.radius;
-        ball.vy = -ball.vy * 0.25; // Soft bounce against floor
-        ball.vx *= floorFriction;  // Apply friction
-      }
-      // Ceiling
-      if (ball.y + ball.radius > top_boundary + 3) {
-        ball.y = top_boundary + 3 - ball.radius;
-        ball.vy = -ball.vy * 0.25;
-      }
-      // Left Wall
-      if (ball.x - ball.radius < left_boundary) {
-        ball.x = left_boundary + ball.radius;
-        ball.vx = -ball.vx * 0.35; // Bounce off wall
-        ball.vy *= floorFriction;
-      }
-      // Right Wall
-      if (ball.x + ball.radius > right_boundary) {
-        ball.x = right_boundary - ball.radius;
-        ball.vx = -ball.vx * 0.35;
-        ball.vy *= floorFriction;
-      }
-    });
+    // D. Boundaries removed to let the balls float freely in open space.
 
     // E. Sync positions to ThreeJS groups
     balls.forEach(ball => {
@@ -543,19 +514,7 @@
     });
   }
 
-  // Handle Reset Physics Event
-  resetBtn.addEventListener('click', () => {
-    balls.forEach((ball, idx) => {
-      const col = idx % 5;
-      const row = Math.floor(idx / 5);
-      ball.x = (col - 2) * 1.3 + (Math.random() - 0.5) * 0.2;
-      ball.y = 4 + row * 1.5 + Math.random() * 0.4;
-      ball.vx = (Math.random() - 0.5) * 0.5;
-      ball.vy = -1.0 - Math.random() * 2.0;
-      ball.angle = 0;
-      ball.vAngle = 0;
-    });
-  });
+
 
   // 9. Resize & Aspect Ratio Correction
   window.addEventListener('resize', () => {
